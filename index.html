@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BEAL MORTEX Rekentool – Materiaalverbruik berekenen</title>
+  <meta name="description" content="Bereken materiaalverbruik voor BEAL MORTEX: RESIDUR, poeder, Bealcryl 2, pigment en additieven per m² en totaal per project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-brand" aria-label="BEAL MORTEX Rekentool – Home">
+        <img src="assets/logo-beal.svg" alt="BEAL" class="header-logo-beal" width="122" height="40" />
+        <span class="header-title header-title--beal">BEAL MORTEX Rekentool</span>
+      </a>
+      <nav class="nav-main" id="nav-main" aria-label="Hoofdnavigatie">
+        <a href="index.html" class="active">Rekentool</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-main" aria-label="Menu openen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <img src="assets/logo-beal.svg" alt="BEAL" class="hero-logo" width="122" height="40" />
+        <h1 class="hero-title hero-title--beal">BEAL MORTEX Rekentool</h1>
+        <p class="lead">Bereken verbruik per m² en totaal: RESIDUR, Mortex poeder, Bealcryl 2, pigment en additieven.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <form id="calc-form" class="calc-form" autocomplete="off">
+          <div class="card card--main">
+            <span class="section-label">Systeem en lagen</span>
+            <h2 class="card__title">Systeem, oppervlakte en mortel per laag</h2>
+
+            <div class="systeem-row">
+              <div class="form-group">
+                <label for="toepassing">Systeem</label>
+                <select id="toepassing" name="toepassing">
+                  <option value="decoratief">Decoratief (2 lagen)</option>
+                  <option value="decoratief-technisch">Decoratief / Technisch (3 lagen)</option>
+                  <option value="decoratief-technisch-waterdicht">Decoratief / Technisch / Waterdicht (3 lagen)</option>
+                </select>
+              </div>
+              <div class="systeem-uitleg">
+                <p>Bij <strong>Decoratief</strong>: 2 lagen (onderlaag + afwerklaag). Bij <strong>Technisch</strong>: 3 lagen (technische laag + decoratief + afwerklaag). Laag 1 en 2 altijd MC 2N, afwerklaag keuze uit F-serie.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="m2">Oppervlakte (m²)</label>
+              <input type="number" id="m2" name="m2" min="0" step="0.1" value="100" required>
+            </div>
+
+            <p class="layers-heading">Per laag</p>
+            <div class="layers-block">
+              <div class="layer-row">
+                <span class="layer-name">Laag 1: Technische laag MC 2N</span>
+                <div class="form-group form-group--inline">
+                  <label for="laag1_kg_m2" class="visually-hidden">Laag 1 verbruik kg/m²</label>
+                  <input type="number" id="laag1_kg_m2" name="laag1_kg_m2" min="0" step="0.1" placeholder="2,0" title="kg/m²">
+                  <span class="hint">kg/m² (standaard 2,0)</span>
+                </div>
+              </div>
+
+              <div id="laag2-block" class="layer-row" hidden>
+                <span class="layer-name">Laag 2: Decoratief laag MC 2N</span>
+                <div class="form-group form-group--inline">
+                  <label for="laag2_kg_m2" class="visually-hidden">Laag 2 verbruik kg/m²</label>
+                  <input type="number" id="laag2_kg_m2" name="laag2_kg_m2" min="0" step="0.1" placeholder="2,0" title="kg/m²">
+                  <span class="hint">kg/m² (standaard 2,0)</span>
+                </div>
+              </div>
+
+              <div class="layer-row">
+                <span class="layer-name" id="laag3-label">Laag 3: Afwerklaag</span>
+                <div class="form-group form-group--inline">
+                  <select id="laag3_type" name="laag3_type">
+                    <option value="MC1F">MC 2-F1 (1,2 kg/m²)</option>
+                    <option value="MC2F">MC 2-F2 (1,0 kg/m²)</option>
+                    <option value="MC3F">MC 2-F3 (0,7 kg/m²)</option>
+                    <option value="MC4F">MC 2-F4 (0,5 kg/m²)</option>
+                  </select>
+                  <span class="hint">Standaard verbruik per type</span>
+                </div>
+              </div>
+
+              <div class="layer-row layer-row--extra">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="extra_laag_aan" name="extra_laag_aan" aria-controls="extra-laag-block">
+                  Extra laag toevoegen
+                </label>
+              </div>
+              <div id="extra-laag-block" class="layer-row" hidden aria-hidden="true">
+                <span class="layer-name">Extra laag</span>
+                <div class="form-group form-group--inline">
+                  <select id="extra_laag_type" name="extra_laag_type">
+                    <option value="MC2N">MC 2N (2,0 kg/m²)</option>
+                    <option value="MC1F">MC 2-F1 (1,2 kg/m²)</option>
+                    <option value="MC2F">MC 2-F2 (1,0 kg/m²)</option>
+                    <option value="MC3F">MC 2-F3 (0,7 kg/m²)</option>
+                    <option value="MC4F">MC 2-F4 (0,5 kg/m²)</option>
+                  </select>
+                  <span class="hint">Standaard verbruik per type</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--overige">
+            <span class="section-label">Overige</span>
+            <h2 class="card__title">RESIDUR, pigment en additieven</h2>
+            <div class="card--overige__fields">
+            <div class="form-group">
+              <label for="residur_g_m2">RESIDUR (g/m²)</label>
+              <input type="number" id="residur_g_m2" name="residur_g_m2" min="100" max="300" value="200">
+              <span class="hint">100 – 300, standaard 200</span>
+            </div>
+
+            <div class="form-group">
+              <label for="pigment_gram_per_kg">Pigment per kg poeder (g)</label>
+              <input type="number" id="pigment_gram_per_kg" name="pigment_gram_per_kg" min="0" step="0.1" value="0">
+            </div>
+            <div class="form-group">
+              <label for="pigment_ml_per_kg">Pigmentvolume in Bealcryl (ml/kg) – donkere kleuren</label>
+              <input type="number" id="pigment_ml_per_kg" name="pigment_ml_per_kg" min="0" step="1" value="0" placeholder="Optioneel">
+            </div>
+
+            <p class="warning">⚠️ RBE3 en FBE3 nooit samen gebruiken.</p>
+            <div class="form-group">
+              <label>Additief</label>
+              <div class="radio-group">
+                <label class="radio">
+                  <input type="radio" name="additief" value="geen" checked>
+                  Geen
+                </label>
+                <label class="radio">
+                  <input type="radio" name="additief" value="rbe3">
+                  RBE3 (vertrager)
+                </label>
+                <label class="radio">
+                  <input type="radio" name="additief" value="fbe3">
+                  FBE3 (verdunner)
+                </label>
+              </div>
+            </div>
+            <div id="rbe3-field" class="form-group" hidden>
+              <label for="rbe3_ml_per_25kg">RBE3 per 25 kg poeder (ml)</label>
+              <input type="number" id="rbe3_ml_per_25kg" name="rbe3_ml_per_25kg" min="40" max="200" value="100">
+            </div>
+            <div id="fbe3-field" class="form-group" hidden>
+              <label for="fbe3_ml_per_25kg">FBE3 per 25 kg poeder (ml)</label>
+              <input type="number" id="fbe3_ml_per_25kg" name="fbe3_ml_per_25kg" min="50" max="200" value="100">
+            </div>
+            </div>
+          </div>
+
+          <div class="validation-warnings" id="validation-warnings" aria-live="polite" hidden></div>
+
+          <section class="card results-card">
+            <span class="section-label">Resultaat</span>
+            <h2 class="card__title">Benodigd materiaal</h2>
+            <table class="results-table" id="results-table">
+              <thead>
+                <tr>
+                  <th>Materiaal</th>
+                  <th>Hoeveelheid</th>
+                  <th>Verpakkingen</th>
+                </tr>
+              </thead>
+              <tbody id="out-results-body"></tbody>
+            </table>
+          </section>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>BEAL MORTEX Rekentool</h4>
+        <p>Rekentool voor materiaalverbruik: RESIDUR, Mortex poeder, Bealcryl 2, pigment en additieven.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>BEAL MORTEX Rekentool — Portfolio project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('nav-main');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function() {
+          var open = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
